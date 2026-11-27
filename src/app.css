@@ -1,0 +1,118 @@
+:root {
+  --bg: #faf7f5;
+  --ink: #241b26;
+  --mute: #6d6170;
+  --panel: #ffffff;
+  --line: #e8e0e4;
+  --acc: #b8175a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141117;
+    --ink: #f2ecf1;
+    --mute: #a99eac;
+    --panel: #1f1a23;
+    --line: #352c3a;
+    --acc: #f06694;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-size: 16px;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 14px;
+  min-height: 44px;
+}
+
+.chip[aria-pressed='true'] {
+  background: var(--acc);
+  color: white;
+  border-color: var(--acc);
+}
+
+.chip:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
+
+label {
+  color: var(--mute);
+  font-size: 13px;
+}
+
+input[type='range'] {
+  width: 100%;
+}
+
+select,
+input[type='text'],
+input[type='color'] {
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 10px;
+  min-height: 44px;
+}
+
+button {
+  min-height: 44px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+button.primary {
+  background: var(--acc);
+  color: white;
+  border-color: var(--acc);
+}
+
+.error-text {
+  color: #d1374f;
+  font-size: 13px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
